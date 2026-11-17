@@ -14,5 +14,5 @@ public interface ITrimlightApiClient
     Task<BasePayload<Device>> GetDevice([Body]GetDeviceRequest request, CancellationToken ctx);
     
     [Post("/trimlight/v1/oauth/resources/device/update")]
-    Task<BaseResponse> SetDeviceSwitchState([Body]BasePayload<SetDeviceSwitchStateRequest> request, CancellationToken ctx);
+    Task<BaseResponse> UpdateDevice<T>([Body]BaseDeviceRequest<T> request, CancellationToken ctx);
 }

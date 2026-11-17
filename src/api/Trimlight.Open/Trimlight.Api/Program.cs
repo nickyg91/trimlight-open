@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Trimlight.Api.Endpoints;
+using Trimlight.Application.Extensions;
 using Trimlight.Infrastructure.Extensions;
 using Trimlight.Integration.Extensions;
 using Trimlight.Models.Configuration;
@@ -35,6 +36,7 @@ builder.Services.AddSingleton(settings);
 builder.Services.AddApiServices();
 builder.Services.AddRefitClient(settings.BaseUrl);
 builder.Services.AddTrimlightDatabase(connectionString);
+builder.Services.AddApplicationServices();
 // Add services to the container.
 
 WebApplication app = builder.Build();
@@ -43,6 +45,8 @@ WebApplication app = builder.Build();
 
 app.UseHttpsRedirection();
 
-app.MapDeviceEndpoints();
+app
+    .MapDeviceEndpoints()
+    .MapEffectEndpoints();
 
 app.Run();

@@ -1,0 +1,27 @@
+info:
+  name: Update Light State
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_url}}api/device/{{id}}/state"
+  body:
+    type: json
+    data: |-
+      {
+        "state": "ManualMode"
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: id
+      value: "2"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,5 +1,7 @@
-using Trimlight.Integration.Models.Request.Device;
-using Trimlight.Integration.Refit.Api;
+using Microsoft.AspNetCore.Mvc;
+using Trimlight.Application.Services.Interfaces;
+using Trimlight.Models.Devices;
+using Trimlight.Models.Requests;
 
 namespace Trimlight.Api.Endpoints;
 
@@ -12,12 +14,34 @@ public static class DeviceEndpoints
             RouteGroupBuilder group = app.MapGroup("/api/device").WithTags("Devices");
 
             group.MapGet("/",
-                async (ITrimlightApiClient client, CancellationToken cancellationToken) =>
-                    await client.GetDeviceList(cancellationToken));
+                async (IDeviceService deviceService, CancellationToken cancellationToken) =>
+                {
+                    List<DeviceModel> devices = await deviceService.GetAllDevices(cancellationToken);
+                    return Results.Ok(devices);
+                });
 
-            group.MapGet("/{id}",
-                async (ITrimlightApiClient client, CancellationToken cancellationToken, string id) =>
-                    await client.GetDevice(new GetDeviceRequest { DeviceId = id }, cancellationToken));
+            group.MapGet("/{id:int}",
+                async (IDeviceService deviceService, CancellationToken cancellationToken, int id) =>
+                {
+                    DeviceModel? device = await deviceService.GetDeviceById(id, cancellationToken);
+                    return device == null ? Results.NotFound() : Results.Ok(device);
+                });
+
+            group.MapPut("/{id:int}/name",
+                async (IDeviceService deviceService, [FromBody] UpdateNameRequest request, int id,
+                    CancellationToken ctx) =>
+                {
+                    DeviceModel? device = await deviceService.UpdateDeviceName(id, request.Name, ctx);
+                    return device == null ? Results.NotFound() : Results.Ok(device);
+                });
+            
+            group.MapPut("/{id:int}/state",
+                async (IDeviceService deviceService, [FromBody] UpdateSwitchStateRequest request, int id,
+                    CancellationToken ctx) =>
+                {
+                    DeviceModel? device = await deviceService.UpdateDeviceState(id, request.State, ctx);
+                    return device == null ? Results.NotFound() : Results.Ok(device);
+                });
 
             return app;
         }

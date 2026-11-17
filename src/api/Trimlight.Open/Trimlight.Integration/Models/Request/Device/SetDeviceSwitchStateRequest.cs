@@ -4,5 +4,5 @@ namespace Trimlight.Integration.Models.Request.Device;
 
 public record SetDeviceSwitchStateRequest
 {
-    public SwitchState SwitchState { get; init; }
+    public byte SwitchState { get; init; }
 }

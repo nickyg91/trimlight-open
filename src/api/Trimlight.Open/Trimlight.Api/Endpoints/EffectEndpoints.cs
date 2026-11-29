@@ -6,6 +6,10 @@ public static class EffectEndpoints
     {
         public WebApplication MapEffectEndpoints()
         {
+            RouteGroupBuilder group = app.MapGroup("/api/effect").WithTags("Effects");
+            
+            
+            
             return app;
         }
     }

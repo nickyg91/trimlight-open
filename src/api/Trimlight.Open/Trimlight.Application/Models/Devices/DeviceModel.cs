@@ -1,6 +1,6 @@
-using Trimlight.Models.Enums;
+using Trimlight.Domain.Enums;
 
-namespace Trimlight.Models.Devices;
+namespace Trimlight.Application.Models.Devices;
 
 public record DeviceModel
 {

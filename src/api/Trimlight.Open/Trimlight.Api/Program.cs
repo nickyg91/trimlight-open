@@ -1,10 +1,12 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Microsoft.EntityFrameworkCore;
 using Trimlight.Api.Endpoints;
 using Trimlight.Application.Extensions;
+using Trimlight.Infrastructure.Configuration;
+using Trimlight.Infrastructure.Database.Context;
 using Trimlight.Infrastructure.Extensions;
-using Trimlight.Integration.Extensions;
-using Trimlight.Models.Configuration;
+using Trimlight.Infrastructure.Integration.Extensions;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
@@ -14,9 +16,13 @@ builder.Configuration
     .AddJsonFile("appsettings.json")
     .AddEnvironmentVariables();
 
-string secret = builder.Configuration["TRIMLIGHT_API_SECRET"] ?? throw new InvalidOperationException("TRIMLIGHT_API_SECRET is not set");
-string clientId = builder.Configuration["TRIMLIGHT_CLIENT_ID"] ?? throw new InvalidOperationException("TRIMLIGHT_CLIENT_ID is not set");
-string connectionString = (builder.Environment.IsDevelopment() ? builder.Configuration.GetConnectionString("TrimlightOpen") : builder.Configuration["TRIMLIGHT_CONNECTION_STRING"]) 
+string secret = builder.Configuration["TRIMLIGHT_API_SECRET"]
+                ?? throw new InvalidOperationException("TRIMLIGHT_API_SECRET is not set");
+string clientId = builder.Configuration["TRIMLIGHT_CLIENT_ID"] ??
+                  throw new InvalidOperationException("TRIMLIGHT_CLIENT_ID is not set");
+string connectionString = (builder.Environment.IsDevelopment()
+                              ? builder.Configuration.GetConnectionString("TrimlightOpen")
+                              : builder.Configuration["TRIMLIGHT_CONNECTION_STRING"])
                           ?? throw new InvalidOperationException("TRIMLIGHT_CONNECTION_STRING is not set");
 
 ApiSettings settings = new()
@@ -48,5 +54,13 @@ app.UseHttpsRedirection();
 app
     .MapDeviceEndpoints()
     .MapEffectEndpoints();
+
+
+await using (AsyncServiceScope scope = app.Services.CreateAsyncScope())
+{
+    TrimlightOpenDbContext ctx = scope.ServiceProvider.GetRequiredService<TrimlightOpenDbContext>();
+    await ctx.Database.MigrateAsync();
+    ctx.Database.EnsureCreated();
+}
 
 app.Run();

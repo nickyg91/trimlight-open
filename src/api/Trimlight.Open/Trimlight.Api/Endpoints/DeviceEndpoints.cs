@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
+using Trimlight.Application.Models.Devices;
+using Trimlight.Application.Requests;
 using Trimlight.Application.Services.Interfaces;
-using Trimlight.Models.Devices;
-using Trimlight.Models.Requests;
 
 namespace Trimlight.Api.Endpoints;
 

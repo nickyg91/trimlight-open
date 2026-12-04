@@ -1,4 +1,4 @@
-namespace Trimlight.Models.Devices;
+namespace Trimlight.Application.Models.Devices;
 
 public record DevicePort
 {

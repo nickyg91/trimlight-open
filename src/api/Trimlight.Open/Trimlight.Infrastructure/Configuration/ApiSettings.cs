@@ -1,4 +1,4 @@
-namespace Trimlight.Models.Configuration;
+namespace Trimlight.Infrastructure.Configuration;
 
 public record ApiSettings
 {

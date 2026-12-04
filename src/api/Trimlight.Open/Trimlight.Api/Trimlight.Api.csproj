@@ -16,8 +16,13 @@
     <ItemGroup>
       <ProjectReference Include="..\Trimlight.Application\Trimlight.Application.csproj" />
       <ProjectReference Include="..\Trimlight.Infrastructure\Trimlight.Infrastructure.csproj" />
-      <ProjectReference Include="..\Trimlight.Integration\Trimlight.Integration.csproj" />
-      <ProjectReference Include="..\Trimlight.Models\Trimlight.Models.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0">
+        <PrivateAssets>all</PrivateAssets>
+        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      </PackageReference>
     </ItemGroup>
 
 </Project>

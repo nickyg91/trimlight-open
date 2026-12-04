@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Trimlight.Api.Endpoints;
+using Trimlight.Api.Extensions;
 using Trimlight.Application.Extensions;
 using Trimlight.Infrastructure.Configuration;
 using Trimlight.Infrastructure.Database.Context;
@@ -43,6 +44,7 @@ builder.Services.AddApiServices();
 builder.Services.AddRefitClient(settings.BaseUrl);
 builder.Services.AddTrimlightDatabase(connectionString);
 builder.Services.AddApplicationServices();
+builder.Services.AddPasskeys();
 // Add services to the container.
 
 WebApplication app = builder.Build();

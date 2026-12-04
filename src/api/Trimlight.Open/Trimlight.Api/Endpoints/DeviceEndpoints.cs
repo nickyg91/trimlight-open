@@ -11,7 +11,7 @@ public static class DeviceEndpoints
     {
         public WebApplication MapDeviceEndpoints()
         {
-            RouteGroupBuilder group = app.MapGroup("/api/device").WithTags("Devices");
+            RouteGroupBuilder group = app.MapGroup("/api/device").WithTags("Devices").RequireAuthorization();
 
             group.MapGet("/",
                 async (IDeviceService deviceService, CancellationToken cancellationToken) =>
